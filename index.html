@@ -38,20 +38,36 @@ h1{font:800 clamp(22px,4vw,44px)/1 Georgia,serif;color:#6d4fc4;text-align:center
 .die{--s:10.5cqw;--h:calc(var(--s)/2);width:var(--s);height:var(--s);position:relative;perspective:70cqw}
 .shadow{position:absolute;left:-5%;right:-15%;bottom:-32%;height:34%;border-radius:50%;background:radial-gradient(closest-side,#000b,#0000)}
 .cube{position:absolute;inset:0;transform-style:preserve-3d}
-.face,.core{position:absolute;inset:0;backface-visibility:hidden}
-.core{border-radius:18%;background:#d9d2c3}
-.face{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:11%;border-radius:17%;background:radial-gradient(circle at 35% 30%,#fffefa,#f4efe2 55%,#ddd5c2);box-shadow:inset 0 0 .9cqw #a89c8066,inset 0 0 0 .12cqw #fff}
-.face s{place-self:center;width:74%;aspect-ratio:1;border-radius:50%}
-.face s.on{background:radial-gradient(circle at 60% 68%,#4a4652,#17131f 55%,#000);box-shadow:inset 0 .25cqw .35cqw #000,0 .14cqw 0 #fff}
-.f1 s.on{background:radial-gradient(circle at 60% 68%,#ef5350,#b3151b 60%,#7d0a10);scale:1.35}
-.face.f1,.core.f1{transform:translateZ(var(--h))}.face.f6,.core.f6{transform:rotateY(180deg) translateZ(var(--h))}
-.face.f3,.core.f3{transform:rotateY(90deg) translateZ(var(--h))}.face.f4,.core.f4{transform:rotateY(-90deg) translateZ(var(--h))}
-.face.f2,.core.f2{transform:rotateX(90deg) translateZ(var(--h))}.face.f5,.core.f5{transform:rotateX(-90deg) translateZ(var(--h))}
-.core.f1{transform:translateZ(calc(var(--h) - .7cqw))}.core.f6{transform:rotateY(180deg) translateZ(calc(var(--h) - .7cqw))}
-.core.f3{transform:rotateY(90deg) translateZ(calc(var(--h) - .7cqw))}.core.f4{transform:rotateY(-90deg) translateZ(calc(var(--h) - .7cqw))}
-.core.f2{transform:rotateX(90deg) translateZ(calc(var(--h) - .7cqw))}.core.f5{transform:rotateX(-90deg) translateZ(calc(var(--h) - .7cqw))}
-/* faces éclairées par le haut */
-.face.f3{filter:brightness(.82)}.face.f5,.face.f6{filter:brightness(.9)}
+.face,.core{position:absolute;inset:0}
+.face{backface-visibility:hidden;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:13%;border-radius:30%;background:radial-gradient(circle at 45% 40%,#fff 28%,#ececef 62%,#c4c4cc)}
+.face s{place-self:center;width:70%;aspect-ratio:1;border-radius:50%}
+.face s.on{background:#26262b;box-shadow:inset 0 .2cqw .3cqw #000}
+.f1 s.on{scale:1.3}
+.core{background:#dcdce0}.core.s1{border-radius:27%}.core.s2{border-radius:20%;background:#d8d8dd}.core.s3{border-radius:10%;background:#d2d2d8}
+.face.f1{transform:translateZ(var(--h))}
+.core.s1.f1{transform:translateZ(calc(var(--h)*0.955))}
+.core.s2.f1{transform:translateZ(calc(var(--h)*0.88))}
+.core.s3.f1{transform:translateZ(calc(var(--h)*0.76))}
+.face.f2{transform:rotateX(90deg) translateZ(var(--h))}
+.core.s1.f2{transform:rotateX(90deg) translateZ(calc(var(--h)*0.955))}
+.core.s2.f2{transform:rotateX(90deg) translateZ(calc(var(--h)*0.88))}
+.core.s3.f2{transform:rotateX(90deg) translateZ(calc(var(--h)*0.76))}
+.face.f3{transform:rotateY(90deg) translateZ(var(--h))}
+.core.s1.f3{transform:rotateY(90deg) translateZ(calc(var(--h)*0.955))}
+.core.s2.f3{transform:rotateY(90deg) translateZ(calc(var(--h)*0.88))}
+.core.s3.f3{transform:rotateY(90deg) translateZ(calc(var(--h)*0.76))}
+.face.f4{transform:rotateY(-90deg) translateZ(var(--h))}
+.core.s1.f4{transform:rotateY(-90deg) translateZ(calc(var(--h)*0.955))}
+.core.s2.f4{transform:rotateY(-90deg) translateZ(calc(var(--h)*0.88))}
+.core.s3.f4{transform:rotateY(-90deg) translateZ(calc(var(--h)*0.76))}
+.face.f5{transform:rotateX(-90deg) translateZ(var(--h))}
+.core.s1.f5{transform:rotateX(-90deg) translateZ(calc(var(--h)*0.955))}
+.core.s2.f5{transform:rotateX(-90deg) translateZ(calc(var(--h)*0.88))}
+.core.s3.f5{transform:rotateX(-90deg) translateZ(calc(var(--h)*0.76))}
+.face.f6{transform:rotateY(180deg) translateZ(var(--h))}
+.core.s1.f6{transform:rotateY(180deg) translateZ(calc(var(--h)*0.955))}
+.core.s2.f6{transform:rotateY(180deg) translateZ(calc(var(--h)*0.88))}
+.core.s3.f6{transform:rotateY(180deg) translateZ(calc(var(--h)*0.76))}
 .mid{max-width:100%;font-size:max(13px,1.8cqw)}.mid .row{justify-content:center}.low{display:none}
 .drawn{background:#2c2748;border-radius:1cqw;padding:1.2cqw 2cqw;font-size:1.9cqw}.last{font-size:1.8cqw;opacity:.7}
 @media(max-width:700px){.mid,.drawn,.last,.center h1{display:none}.low{display:block}}
@@ -462,8 +478,10 @@ const PIPS={1:[5],2:[3,7],3:[3,5,7],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
 /* cube complet : 1/6, 2/5, 3/4 opposés comme un vrai dé */
 const face=v=>`<div class="face f${v}">${[1,2,3,4,5,6,7,8,9].map(k=>`<s class="${PIPS[v].includes(k)?'on':''}"></s>`).join('')}</div>`;
 const ORIENT={1:[0,0],2:[-90,0],3:[0,-90],4:[0,90],5:[90,0],6:[0,180]};
-const pose=(v,x=0,y=0,z=0)=>`rotateX(-24deg) rotateY(-26deg) rotateX(${x}deg) rotateY(${y}deg) rotateZ(${z}deg) rotateX(${ORIENT[v][0]}deg) rotateY(${ORIENT[v][1]}deg)`;
-const die=v=>`<div class="die"><div class="shadow"></div><div class="cube" style="transform:${pose(v)}">${[1,2,3,4,5,6].map(k=>`<div class="core f${k}"></div>`).join('')}${[1,2,3,4,5,6].map(face).join('')}</div></div>`;
+const pose=(v,k=0,x=0,y=0,z=0)=>`rotateX(-42deg) rotateY(${k?-36:36}deg) rotateX(${x}deg) rotateY(${y}deg) rotateZ(${z}deg) rotateX(90deg) rotateX(${ORIENT[v][0]}deg) rotateY(${ORIENT[v][1]}deg)`;
+/* coques intérieures : elles bouchent les arêtes et donnent l'arrondi */
+const SHELL=[1,2,3].map(n=>[1,2,3,4,5,6].map(k=>`<div class="core s${n} f${k}"></div>`).join('')).join('');
+const die=(v,k=0)=>`<div class="die"><div class="shadow"></div><div class="cube" style="transform:${pose(v,k)}">${SHELL}${[1,2,3,4,5,6].map(face).join('')}</div></div>`;
 function detail(){
   if(sel===null)return '';const t=T[sel],o=S.owner[sel]&&P(S,S.owner[sel]),mine=o&&o.id===me,h=S.houses[sel]||0;
   const rows=list=>`<table><tr><th>Situation</th><th>Loyer</th></tr>${list.map(([a,b,on])=>`<tr class="${on?'on':''}"><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`;
@@ -548,7 +566,7 @@ function draw(){
   /* on garde le formulaire d'échange en cours de saisie */
   const form=[...document.querySelectorAll('#trade input')].map(e=>[e.dataset.k,e.value,e.checked]);
   $('#app').innerHTML=`<div class="game"><div class="board">${board()}
-    <div class="center"><h1>Toulouse <span>en jeu</span></h1><div class="dice">${(S.dice||[1,1]).map(die).join('')}</div>
+    <div class="center"><h1>Toulouse <span>en jeu</span></h1><div class="dice">${(S.dice||[1,1]).map((v,k)=>die(v,k)).join('')}</div>
     <div class="act mid">${actions()}</div>
     ${S.card?`<p class="drawn"><b>${S.card.title}</b><br>${S.card.txt}</p>`:`<p class="last">${esc(S.log[0]||'')}</p>`}</div></div>
   <aside>${status?`<p class="err">${esc(status)}</p>`:''}
@@ -576,11 +594,11 @@ async function render(){
 }
 async function rollDice(d){
   const box=$('.center .dice');if(!box)return;
-  box.innerHTML=d.map(die).join('');
+  box.innerHTML=d.map((v,k)=>die(v,k)).join('');
   const T_=1400,u=box.offsetWidth/100;
   box.querySelectorAll('.die').forEach((e,k)=>{
     const dir=k?1:-1,turn=()=>360*(2+(Math.random()*2|0))*(Math.random()<.5?-1:1),cube=e.querySelector('.cube');
-    cube.animate([{transform:pose(d[k],turn(),turn(),turn()/2)},{transform:pose(d[k])}],{duration:T_,easing:'cubic-bezier(.15,.6,.25,1)'});
+    cube.animate([{transform:pose(d[k],k,turn(),turn(),turn()/2)},{transform:pose(d[k],k)}],{duration:T_,easing:'cubic-bezier(.15,.6,.25,1)'});
     cube.animate([{translate:`${dir*30*u}px ${-24*u}px`,offset:0},{translate:`${dir*14*u}px ${5*u}px`,offset:.35,easing:'ease-out'},{translate:`${dir*7*u}px ${-9*u}px`,offset:.55,easing:'ease-in'},
       {translate:`${dir*2*u}px 0`,offset:.75,easing:'ease-out'},{translate:`0 ${-2.5*u}px`,offset:.87,easing:'ease-in'},{translate:'0 0',offset:1}],{duration:T_});
     e.querySelector('.shadow').animate([{opacity:0,scale:'.4'},{opacity:1,scale:'1',offset:.35},{opacity:.5,scale:'.7',offset:.55},{opacity:1,scale:'1',offset:.75},{opacity:1,scale:'1'}],{duration:T_});
