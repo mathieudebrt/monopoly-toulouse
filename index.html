@@ -34,11 +34,24 @@ h1{font:800 clamp(22px,4vw,44px)/1 Georgia,serif;color:#6d4fc4;text-align:center
 .tokens em{width:2.8cqw;height:2.8cqw;border-radius:50%;border:.25cqw solid #fff;color:#fff;font:700 1.6cqw/2.3cqw system-ui;font-style:normal;text-transform:uppercase;box-shadow:0 .3cqw .8cqw #000a}
 .center{grid-area:2/2/11/11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;padding:5cqw;text-align:center;overflow:hidden}
 .center h1{font-size:4.2cqw;color:#a78bfa}.center h1 span{color:#c4b5fd}
-.dice{display:flex;gap:7cqw;margin:2cqw 0}
-.die{--s:11cqw;width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(-28deg)}
-.face{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:1.1cqw;border-radius:1.6cqw;background:#fff;backface-visibility:hidden}
-.face s{place-self:center;width:2cqw;height:2cqw;border-radius:50%}.face s.on{background:#17131f}
-.front{transform:translateZ(calc(var(--s)/2))}.topf{transform:rotateX(90deg) translateZ(calc(var(--s)/2));background:#eeeaf4}.rightf{transform:rotateY(90deg) translateZ(calc(var(--s)/2));background:#cfc9da}
+.dice{display:flex;justify-content:center;gap:8cqw;margin:2.5cqw 0;width:100%}
+.die{--s:10.5cqw;--h:calc(var(--s)/2);width:var(--s);height:var(--s);position:relative;perspective:70cqw}
+.shadow{position:absolute;left:-5%;right:-15%;bottom:-32%;height:34%;border-radius:50%;background:radial-gradient(closest-side,#000b,#0000)}
+.cube{position:absolute;inset:0;transform-style:preserve-3d}
+.face,.core{position:absolute;inset:0;backface-visibility:hidden}
+.core{border-radius:18%;background:#d9d2c3}
+.face{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:11%;border-radius:17%;background:radial-gradient(circle at 35% 30%,#fffefa,#f4efe2 55%,#ddd5c2);box-shadow:inset 0 0 .9cqw #a89c8066,inset 0 0 0 .12cqw #fff}
+.face s{place-self:center;width:74%;aspect-ratio:1;border-radius:50%}
+.face s.on{background:radial-gradient(circle at 60% 68%,#4a4652,#17131f 55%,#000);box-shadow:inset 0 .25cqw .35cqw #000,0 .14cqw 0 #fff}
+.f1 s.on{background:radial-gradient(circle at 60% 68%,#ef5350,#b3151b 60%,#7d0a10);scale:1.35}
+.face.f1,.core.f1{transform:translateZ(var(--h))}.face.f6,.core.f6{transform:rotateY(180deg) translateZ(var(--h))}
+.face.f3,.core.f3{transform:rotateY(90deg) translateZ(var(--h))}.face.f4,.core.f4{transform:rotateY(-90deg) translateZ(var(--h))}
+.face.f2,.core.f2{transform:rotateX(90deg) translateZ(var(--h))}.face.f5,.core.f5{transform:rotateX(-90deg) translateZ(var(--h))}
+.core.f1{transform:translateZ(calc(var(--h) - .7cqw))}.core.f6{transform:rotateY(180deg) translateZ(calc(var(--h) - .7cqw))}
+.core.f3{transform:rotateY(90deg) translateZ(calc(var(--h) - .7cqw))}.core.f4{transform:rotateY(-90deg) translateZ(calc(var(--h) - .7cqw))}
+.core.f2{transform:rotateX(90deg) translateZ(calc(var(--h) - .7cqw))}.core.f5{transform:rotateX(-90deg) translateZ(calc(var(--h) - .7cqw))}
+/* faces éclairées par le haut */
+.face.f3{filter:brightness(.82)}.face.f5,.face.f6{filter:brightness(.9)}
 .mid{max-width:100%;font-size:max(13px,1.8cqw)}.mid .row{justify-content:center}.low{display:none}
 .drawn{background:#2c2748;border-radius:1cqw;padding:1.2cqw 2cqw;font-size:1.9cqw}.last{font-size:1.8cqw;opacity:.7}
 @media(max-width:700px){.mid,.drawn,.last,.center h1{display:none}.low{display:block}}
@@ -446,9 +459,11 @@ function board(){
 const face_=p=>CHARS[p.char]?CHARS[p.char][0]:esc(p.name[0]);
 const ink=c=>{const n=parseInt(c.slice(1),16);return (n>>16)*.299+(n>>8&255)*.587+(n&255)*.114>150?'#14101f':'#fff';};
 const PIPS={1:[5],2:[3,7],3:[3,5,7],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
-const face=(v,cls)=>`<div class="face ${cls}">${[1,2,3,4,5,6,7,8,9].map(k=>`<s class="${PIPS[v].includes(k)?'on':''}"></s>`).join('')}</div>`;
-/* deux faces voisines, jamais la valeur de devant ni son opposée */
-const die=d=>{const[a,b]=[1,2,3,4,5,6].filter(v=>v!==d&&v!==7-d);return `<div class="die">${face(d,'front')}${face(a,'topf')}${face(b,'rightf')}</div>`;};
+/* cube complet : 1/6, 2/5, 3/4 opposés comme un vrai dé */
+const face=v=>`<div class="face f${v}">${[1,2,3,4,5,6,7,8,9].map(k=>`<s class="${PIPS[v].includes(k)?'on':''}"></s>`).join('')}</div>`;
+const ORIENT={1:[0,0],2:[-90,0],3:[0,-90],4:[0,90],5:[90,0],6:[0,180]};
+const pose=(v,x=0,y=0,z=0)=>`rotateX(-24deg) rotateY(-26deg) rotateX(${x}deg) rotateY(${y}deg) rotateZ(${z}deg) rotateX(${ORIENT[v][0]}deg) rotateY(${ORIENT[v][1]}deg)`;
+const die=v=>`<div class="die"><div class="shadow"></div><div class="cube" style="transform:${pose(v)}">${[1,2,3,4,5,6].map(k=>`<div class="core f${k}"></div>`).join('')}${[1,2,3,4,5,6].map(face).join('')}</div></div>`;
 function detail(){
   if(sel===null)return '';const t=T[sel],o=S.owner[sel]&&P(S,S.owner[sel]),mine=o&&o.id===me,h=S.houses[sel]||0;
   const rows=list=>`<table><tr><th>Situation</th><th>Loyer</th></tr>${list.map(([a,b,on])=>`<tr class="${on?'on':''}"><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`;
@@ -561,14 +576,16 @@ async function render(){
 }
 async function rollDice(d){
   const box=$('.center .dice');if(!box)return;
-  const r=()=>1+Math.random()*6|0;
-  for(let k=0;k<10;k++){
-    box.innerHTML=die(r())+die(r());
-    box.querySelectorAll('.die').forEach(e=>e.animate([{transform:`translateY(${-Math.random()*18}px) rotateX(${Math.random()*360}deg) rotateY(${Math.random()*360}deg)`},{transform:'translateY(0) rotateX(-22deg) rotateY(-28deg)'}],{duration:90}));
-    await wait(85);
-  }
   box.innerHTML=d.map(die).join('');
-  await wait(350);
+  const T_=1400,u=box.offsetWidth/100;
+  box.querySelectorAll('.die').forEach((e,k)=>{
+    const dir=k?1:-1,turn=()=>360*(2+(Math.random()*2|0))*(Math.random()<.5?-1:1),cube=e.querySelector('.cube');
+    cube.animate([{transform:pose(d[k],turn(),turn(),turn()/2)},{transform:pose(d[k])}],{duration:T_,easing:'cubic-bezier(.15,.6,.25,1)'});
+    cube.animate([{translate:`${dir*30*u}px ${-24*u}px`,offset:0},{translate:`${dir*14*u}px ${5*u}px`,offset:.35,easing:'ease-out'},{translate:`${dir*7*u}px ${-9*u}px`,offset:.55,easing:'ease-in'},
+      {translate:`${dir*2*u}px 0`,offset:.75,easing:'ease-out'},{translate:`0 ${-2.5*u}px`,offset:.87,easing:'ease-in'},{translate:'0 0',offset:1}],{duration:T_});
+    e.querySelector('.shadow').animate([{opacity:0,scale:'.4'},{opacity:1,scale:'1',offset:.35},{opacity:.5,scale:'.7',offset:.55},{opacity:1,scale:'1',offset:.75},{opacity:1,scale:'1'}],{duration:T_});
+  });
+  await wait(T_+300);
 }
 const spot=i=>{const r=$(`.cell[data-i="${i}"]`).getBoundingClientRect();return [r.left+r.width/2+scrollX,r.top+r.height/2+scrollY];};
 async function moveTokens(old,f){
