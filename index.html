@@ -149,13 +149,13 @@ aside .log{display:none}
 /* hypothèque : la case grisée, jamais les pions */
 .cell.mort{background:#34343a}.cell.mort:not(.hl){box-shadow:0 0 0 .3cqw #6b6b74}
 .cell.mort .in,.cell.mort u{filter:grayscale(1) brightness(.6)}
-/* prison : passage en bas et à gauche, cellule en haut à droite */
+/* prison : visite en haut et à droite, cellule en bas à gauche */
 .t-jail{background:#5a4632;overflow:hidden}
-.pass{position:absolute;left:0;top:0;bottom:33%;width:30%;display:grid;place-items:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:1.4cqw;color:#f1dfc4}
-.jailcell{position:absolute;right:0;top:0;width:70%;height:67%;border-radius:0 .8cqw 0 .8cqw;background:repeating-linear-gradient(90deg,#0000 0 1cqw,#9aa3b8 1cqw 1.3cqw),#17131f;box-shadow:inset 0 0 0 .25cqw #9aa3b8;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.6cqw}
+.pass{position:absolute;right:0;top:33%;bottom:0;width:30%;display:grid;place-items:center;writing-mode:vertical-rl;font-size:1.4cqw;color:#f1dfc4}
+.jailcell{position:absolute;left:0;bottom:0;width:70%;height:67%;border-radius:0 .8cqw 0 .8cqw;background:repeating-linear-gradient(90deg,#0000 0 1cqw,#9aa3b8 1cqw 1.3cqw),#17131f;box-shadow:inset 0 0 0 .25cqw #9aa3b8;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.6cqw}
 .jailcell span{background:#17131fdd;border-radius:.3cqw;padding:0 .4cqw;font-size:1.4cqw}
-.t-jail .tokens{inset:auto 0 0 0;height:33%;padding:0;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center}
-.t-jail .tokens.locked{inset:0 0 auto auto;width:70%;height:48%;flex-wrap:wrap;gap:0}
+.t-jail .tokens{inset:0 0 auto 0;height:33%;padding:0;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center}
+.t-jail .tokens.locked{inset:33% auto auto 0;width:70%;height:48%;flex-wrap:wrap;gap:0}
 .t-jail .tokens em{flex:none}.t-jail .tokens em+em{margin-left:-.9cqw}
 /* enchères */
 .auc{position:fixed;left:50%;top:50%;translate:-50% -50%;z-index:35;width:min(370px,94vw);padding:18px;border-radius:16px;text-align:center;background:linear-gradient(color-mix(in srgb,var(--g) 38%,#241c3a),#241c3a 60%);border:1px solid #ffffff2e;box-shadow:0 20px 70px #000d}
@@ -585,7 +585,7 @@ function onHome(k){
   else{const s=JSON.parse(get('tm-save'));hostRoom(s.code,s.S);}
 }
 const cell=i=>i<=10?[1,i+1]:i<=20?[i-9,11]:i<=30?[11,31-i]:[41-i,1];
-const ICON={go:'➜',chest:'🎁',chance:'❓',tax:'💸',rail:'🎓',free:'🌴',gojail:'🚓',jail:'⛓️'};
+const ICON={go:'➜',chest:'🚩',chance:'🍀',tax:'💸',rail:'🎓',free:'🌴',gojail:'🚓',jail:'⛓️'};
 const BADGE=['🏢','🌳','🎭','🌉','🛍️','🍸','🏛️','⭐'];
 const btn=(label,a,dis,cls)=>`<button class="${cls||''}" data-a="${esc(JSON.stringify(a))}" ${dis?'disabled':''}>${label}</button>`;
 const toks=(i,ok)=>S.players.filter(p=>!p.out&&p.pos===i&&ok(p)&&S.phase!=='lobby').map(p=>`<em data-id="${esc(p.id)}" style="background:${p.color}">${face_(p)}</em>`).join('');
@@ -596,7 +596,7 @@ function board(){
     const icon=t[0]==='util'?(i===12?'⚡':'🚰'):ICON[t[0]];
     const price=buyable||t[0]==='tax'?`<small class="price" style="${o?'background:'+o.color+';color:'+ink(o.color):''}">${h?(h===5?'🏨':'🏠'+h):(t[2]+' €')}</small>`:'';
     return `<div class="cell ${side} t-${t[0]}${sel===i?' sel':''}${focus?(S.owner[i]===focus?' hl':' dim'):''}${S.mort[i]?' mort':''}" style="grid-area:${r}/${c};${prop?'--g:'+GROUP_COLORS[t[3]]+';':''}${o?'--own:'+o.color:''}" data-i="${i}">
-    ${t[0]==='jail'?`<div class="pass">Passage</div><div class="jailcell"><span>${esc(t[1])}</span></div>`:`<div class="in">${price}${prop?'':`<i>${icon}</i>`}<span>${esc(t[1])}</span></div>`}
+    ${t[0]==='jail'?`<div class="pass">Visite</div><div class="jailcell"><span>${esc(t[1])}</span></div>`:`<div class="in">${price}${prop?'':`<i>${icon}</i>`}<span>${esc(t[1])}</span></div>`}
     ${prop?`<u>${BADGE[t[3]]}</u>`:''}
     ${t[0]==='jail'?`<div class="tokens locked">${toks(i,p=>p.jail)}</div>`:''}<div class="tokens">${toks(i,p=>!(t[0]==='jail'&&p.jail))}</div></div>`;}).join('');
 }
@@ -619,7 +619,7 @@ function detail(){
     +'<p class="hint">Loyer doublé avec toute la couleur, sans maison.</p>'+foot([['Prix',t[2]+' €'],['🏠 Maison',HOUSE_COST[t[3]]+' €'],['🏨 Hôtel',HOUSE_COST[t[3]]+' €']]);
   else if(t[0]==='rail')body=rows([1,2,3,4].map(n=>[n+(n>1?' gares':' gare'),25*2**(n-1)+' €']))+foot([['Prix',t[2]+' €'],['Hypothèque',t[2]/2+' €']]);
   else if(t[0]==='util')body=rows([['1 compagnie','dés × 4'],['2 compagnies','dés × 10']])+foot([['Prix',t[2]+' €'],['Hypothèque',t[2]/2+' €']]);
-  else body='<p>'+{go:'200 € à chaque passage, 300 € si tu tombes pile dessus.',jail:'Passage : simple visite, rien à payer. Cellule : pour ceux qui y sont envoyés. Sortie : un double, 50 € ou une carte.',free:'Vacances : tu sautes ton prochain tour.',gojail:'Va directement en prison, sans toucher les 200 €.',chance:'Pioche une carte Mathieu.',chest:'Pioche une carte Wsh drapeau.',tax:'Paie '+t[2]+' € à la banque.'}[t[0]]+'</p>';
+  else body='<p>'+{go:'200 € à chaque passage, 300 € si tu tombes pile dessus.',jail:'Visite : simple passage, rien à payer. Cellule : pour ceux qui y sont envoyés. Sortie : un double, 50 € ou une carte.',free:'Vacances : tu sautes ton prochain tour.',gojail:'Va directement en prison, sans toucher les 200 €.',chance:'Pioche une carte Mathieu.',chest:'Pioche une carte Wsh drapeau.',tax:'Paie '+t[2]+' € à la banque.'}[t[0]]+'</p>';
   return `<div id="pop" class="pop" style="--g:${t[0]==='p'?GROUP_COLORS[t[3]]:'#6d4fc4'}"><button class="x" data-h="shut" aria-label="Fermer">✕</button><h3>${esc(t[1])}</h3>${body}
   ${o?`<p class="who">À <b style="color:${o.color}">${esc(o.name)}</b>${S.mort[sel]?' (hypothéquée)':''}</p>`:''}
   ${mine?`<div class="row">${t[0]==='p'?btn('+ Construire',{t:'build',i:sel})+btn('Vendre bâtiment',{t:'sell',i:sel},!h):''}
